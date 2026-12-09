@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser-Profile · LinkWeiche</title>
+<meta name="description" content="Welche Browser-Profile LinkWeiche erkennt, woher Namen und Bilder stammen und wie der Link im richtigen Profil landet.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LinkWeiche">
+<meta property="og:title" content="Browser-Profile · LinkWeiche">
+<meta property="og:description" content="Welche Browser-Profile LinkWeiche erkennt, woher Namen und Bilder stammen und wie der Link im richtigen Profil landet.">
+<meta property="og:image" content="https://mupf-dev.github.io/linkweiche-site/assets/img/vorschau.png">
+<meta property="og:locale" content="de_DE">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../doku/profile.html">
+<link rel="alternate" hreflang="de" href="../doku/profile.html">
+<link rel="alternate" hreflang="en" href="../en/docs/profiles.html">
+<link rel="alternate" hreflang="x-default" href="../doku/profile.html">
+<link rel="stylesheet" href="../assets/style.css?v=8774c35945">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-doc">
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../index.html" aria-label="LinkWeiche (Browser-Auswahl für macOS) – Startseite">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 25v-8M16 17l-5.5-6.5M16 17l5.5-6.5M10 14.5V10h4.5M17.5 10H22v4.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><span class="brand-text"><span class="brand-name">LinkWeiche</span><span class="brand-sub">Browser-Auswahl für macOS</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menü</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Hauptnavigation"><ul><li><a href="../index.html">Start</a></li><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../installation.html">Installation</a></li><li><a href="../doku/index.html" aria-current="page">Doku</a></li><li><a href="../mitmachen.html">Mitmachen</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../suche.html" method="get">
+        <label for="q" class="sr-only">Suche</label>
+        <input id="q" name="q" type="search" placeholder="Suchen …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../en/docs/profiles.html" hreflang="en" lang="en" aria-label="English version of this page"><span aria-hidden="true">EN</span><span class="lang-long" aria-hidden="true">English</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Brotkrumen"><ol><li><a href="../index.html">Start</a></li><li><a href="index.html">Dokumentation</a></li><li><span aria-current="page">Browser-Profile</span></li></ol></nav><p class="eyebrow">Bedienung</p><h1>Browser-Profile</h1><p class="lead">Welche Browser-Profile LinkWeiche erkennt, woher Namen und Bilder stammen und wie der Link im richtigen Profil landet.</p><p class="meta">Aufbereitet aus: Quellcode (Profil-Erkennung)</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Inhalt dieser Seite"><p class="toc-title">Auf dieser Seite</p><ol><li><a href="#unterstuetzte-browser">Unterstützte Browser</a></li><li><a href="#woher-die-angaben-stammen">Woher die Angaben stammen</a></li><li><a href="#darstellung">Darstellung</a></li><li><a href="#oeffnen-im-richtigen-profil">Öffnen im richtigen Profil</a></li><li><a href="#grenzen">Grenzen</a></li></ol></nav><div class="content"><article class="doc"><p>Viele Browser trennen Arbeit, Privates und Kunden in <strong>Profile</strong> mit eigenen Konten, Cookies und Erweiterungen. LinkWeiche zeigt jedes Profil als eigene Kachel und öffnet den Link genau dort.</p>
+<h2 id="unterstuetzte-browser">Unterstützte Browser<a class="anchor" href="#unterstuetzte-browser" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Browser</th><th scope="col">Varianten</th></tr></thead><tbody><tr><td>Microsoft Edge</td><td>Stable, Beta, Dev, Canary</td></tr><tr><td>Google Chrome</td><td>Stable, Beta, Dev, Canary</td></tr><tr><td>Brave</td><td>Stable, Beta, Nightly</td></tr><tr><td>Vivaldi</td><td>Stable</td></tr><tr><td>Chromium</td><td>–</td></tr></tbody></table></div>
+<p>Alle anderen Browser (Safari, Firefox, Opera, Arc …) erscheinen als eine Kachel je App.</p>
+<h2 id="woher-die-angaben-stammen">Woher die Angaben stammen<a class="anchor" href="#woher-die-angaben-stammen" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p>Chromium-Browser führen eine Liste ihrer Profile in der Datei <code>Local State</code> in ihrem Datenordner unter <code>~/Library/Application Support</code>. LinkWeiche liest daraus:</p>
+<ul><li>die <strong>Reihenfolge</strong> der Profile, wie der Browser sie selbst anzeigt</li><li>den <strong>Anzeigenamen</strong> – ist er nur ein Standardname („Profil 1“) und ein Konto angemeldet, die Konto-Adresse</li><li>die <strong>Konto-Adresse</strong> für den Tooltip</li><li>das <strong>Profilbild</strong> aus dem Profilordner, falls vorhanden</li></ul>
+<p>Temporäre Gastprofile werden übersprungen. Ein Browser mit nur einem Profil erscheint als normale Kachel ohne Profilzusatz.</p>
+<p>Die Datei wird <strong>nur gelesen</strong> und bei jedem Link neu ausgewertet. Wird ein Profil im Browser umbenannt, hinzugefügt oder gelöscht, ist das beim nächsten Link sichtbar – ohne Neustart von LinkWeiche.</p>
+<h2 id="darstellung">Darstellung<a class="anchor" href="#darstellung" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<ul><li><strong>Mit Profilbild:</strong> rundes Profilbild, unten rechts das Symbol des Browsers.</li><li><strong>Ohne Profilbild:</strong> Symbol des Browsers mit einem farbigen Kürzel aus dem Profilnamen. Aus zwei Wörtern werden zwei Anfangsbuchstaben („Mein Team“ → „MT“), Ziffern am Ende bleiben erhalten („Profil 2“ → „P2“), bei Adressen zählt der Teil vor dem <code>@</code>.</li><li>Unter der Kachel steht der Profilname, darunter klein der Browser. Der Tooltip zeigt Browser, Profil und Konto-Adresse.</li></ul>
+<p>In <em>Einstellungen → Browser</em> erscheinen die Profile mit vollem Namen („Microsoft Edge – Arbeit“) und lassen sich einzeln ausblenden und sortieren.</p>
+<h2 id="oeffnen-im-richtigen-profil">Öffnen im richtigen Profil<a class="anchor" href="#oeffnen-im-richtigen-profil" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p>LinkWeiche startet den Browser mit dem Parameter <code>--profile-directory=&lt;Profilordner&gt;</code>. Läuft der Browser bereits, gibt er den Link an die laufende Instanz weiter, die ihn im Fenster des richtigen Profils öffnet – oder ein neues Fenster für dieses Profil anlegt. Zusammen mit <code>⌥</code> kommt zusätzlich der Parameter für ein privates Fenster hinzu.</p>
+<h2 id="grenzen">Grenzen<a class="anchor" href="#grenzen" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<ul><li>Profile von Firefox, Safari (Profile ab macOS 14) und Arc werden noch nicht erkannt.</li><li>Browser, die ihren Datenordner an anderer Stelle ablegen (z. B. portable Installationen), erscheinen ohne Profile.</li></ul></article><nav class="pager" aria-label="Weitere Seiten"><a rel="prev" href="regeln.html"><span aria-hidden="true">←</span> Regeln</a></nav></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 25v-8M16 17l-5.5-6.5M16 17l5.5-6.5M10 14.5V10h4.5M17.5 10H22v4.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><p><strong>LinkWeiche</strong> (Browser-Auswahl für macOS) – Jeder Link im richtigen Browser – und im richtigen Profil. Eine kleine, quelloffene Browser-Auswahl für macOS. </p></div>
+    <p>Dokumentation unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license noopener">CC BY 4.0</a>, Code unter MIT-Lizenz. Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+    <nav aria-label="Rechtliches und Service"><p><a href="../mitmachen.html#lizenz">Lizenz</a> · <a href="../mitmachen.html#sicherheit">Sicherheitslücke melden</a> · <a href="https://github.com/mupf-dev/linkweiche" rel="noopener">Quellcode</a> · <a href="../suche.html">Suche</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

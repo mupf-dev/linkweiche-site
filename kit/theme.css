@@ -1,0 +1,30 @@
+/* SPDX-FileCopyrightText: 2026 site-kit contributors
+   SPDX-License-Identifier: AGPL-3.0-or-later
+   Akzent LinkWeiche: Orchidee (~288°), zwischen Violett (ai-gw) und Beere (Portfolio); passt zum Indigo-Ende des App-Icons.
+   Prüfen: python3 tools/contrast.py */
+:root {
+  --accent: #8e24aa;
+  --accent-hover: #761d8e;
+  --on-accent: #ffffff;
+  --accent-text: #84219e;
+  --accent-soft: #f5e6fa;
+  --accent-soft-fg: #6e1a85;
+  --focus: #8e24aa;
+  --h-accent: #d68cf0;
+  --h-accent-text: #e3aef5;
+  --h-on-accent: #2a0838;
+  --h-soft: #2b1433;
+  --h-soft-fg: #ebc4f8;
+  --h-glow: 214 140 240;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #d68cf0;
+    --accent-hover: #e3aef5;
+    --on-accent: #2a0838;
+    --accent-text: #e3aef5;
+    --accent-soft: #2b1433;
+    --accent-soft-fg: #ebc4f8;
+    --focus: #e3aef5;
+  }
+}

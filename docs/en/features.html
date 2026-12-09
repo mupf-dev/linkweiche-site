@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features · LinkWeiche</title>
+<meta name="description" content="Everything LinkWeiche 1.0 does – picker, browser profiles, rules, private windows, link cleaning and settings.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LinkWeiche">
+<meta property="og:title" content="Features · LinkWeiche">
+<meta property="og:description" content="Everything LinkWeiche 1.0 does – picker, browser profiles, rules, private windows, link cleaning and settings.">
+<meta property="og:image" content="https://mupf-dev.github.io/linkweiche-site/assets/img/vorschau.png">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../en/features.html">
+<link rel="alternate" hreflang="de" href="../funktionen.html">
+<link rel="alternate" hreflang="en" href="../en/features.html">
+<link rel="alternate" hreflang="x-default" href="../funktionen.html">
+<link rel="stylesheet" href="../assets/style.css?v=8774c35945">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-page">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../en/index.html" aria-label="LinkWeiche (Browser-Auswahl für macOS) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 25v-8M16 17l-5.5-6.5M16 17l5.5-6.5M10 14.5V10h4.5M17.5 10H22v4.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><span class="brand-text"><span class="brand-name">LinkWeiche</span><span class="brand-sub">Browser-Auswahl für macOS</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../en/index.html">Home</a></li><li><a href="../en/features.html" aria-current="page">Features</a></li><li><a href="../en/installation.html">Installation</a></li><li><a href="../en/docs/index.html">Docs</a></li><li><a href="../en/contribute.html">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../funktionen.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><p class="eyebrow">Browser-Auswahl für macOS</p><h1>Features</h1><p class="lead">Everything LinkWeiche 1.0 does – picker, browser profiles, rules, private windows, link cleaning and settings.</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#picker">The picker</a></li><li><a href="#profiles">Browser profiles</a></li><li><a href="#rules">Rules</a></li><li><a href="#private">Private window</a></li><li><a href="#cleaning">Clean links</a></li><li><a href="#settings">Menu bar and settings</a></li><li><a href="#privacy">Privacy</a></li></ol></nav><div class="content"><article class="doc"><p>LinkWeiche is a menu bar app for macOS 13 and later. It registers as the default browser, receives every web link and hands it on to the browser you want. The app's interface is in German; this page names the German labels where it helps.</p>
+<h2 id="picker">The picker<a class="anchor" href="#picker" aria-label="Link to this section">#</a></h2>
+<p>When a link arrives and no rule matches, a small window appears right at the mouse pointer. It shows the link (with “+ n weitere” for several links) and a tile for each browser or profile below it.</p>
+<figure class="shot">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/img/auswahl-dunkel.png" width="860" height="426">
+    <img src="../assets/img/auswahl-hell.png" width="860" height="426" loading="lazy" decoding="async" alt="Picker with three Edge profiles “Arbeit”, “Privat” and “Kunde Nord” and Safari, with the checkbox to remember the choice and the key hints below.">
+  </picture>
+  <figcaption>Picker with three Edge profiles and Safari (sample data). Light and dark follow the system setting.</figcaption>
+</figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Input</th><th scope="col">Effect</th></tr></thead><tbody><tr><td><code>1</code>–<code>9</code> or click</td><td>open the link in the browser at that position</td></tr><tr><td><code>↩</code></td><td>take the first browser</td></tr><tr><td><code>⌥</code>-click or <code>⌥</code> + number</td><td>private window</td></tr><tr><td><code>⌘C</code></td><td>copy the link without opening it</td></tr><tr><td><code>esc</code></td><td>cancel</td></tr><tr><td>checkbox “… immer mit diesem Browser öffnen”</td><td>creates a rule for the domain</td></tr></tbody></table></div>
+<p>If several links arrive in quick succession, LinkWeiche queues them and asks one after another. After your choice, focus returns to the previous app.</p>
+<h2 id="profiles">Browser profiles<a class="anchor" href="#profiles" aria-label="Link to this section">#</a></h2>
+<p>For Chromium browsers, LinkWeiche reads the existing profiles and shows each as its own tile – as soon as a browser has at least two profiles. Supported: Microsoft Edge (also Beta, Dev, Canary), Google Chrome (also Beta, Dev, Canary), Brave (also Beta, Nightly), Vivaldi and Chromium.</p>
+<ul><li><strong>Name:</strong> the profile name from the browser. If a profile only has a default name such as “Profile 1” and an account is signed in, the account address is shown instead.</li><li><strong>Picture:</strong> the browser's profile picture with a small app icon, otherwise the app icon with coloured initials (“My Team” → “MT”, “Profile 2” → “P2”).</li><li><strong>Up to date:</strong> profiles are read again for every link, so renames show up immediately.</li></ul>
+<p>More in <a href="docs/profiles.html">Browser profiles</a>.</p>
+<h2 id="rules">Rules<a class="anchor" href="#rules" aria-label="Link to this section">#</a></h2>
+<p>Rules send matching links straight to a fixed browser or profile:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Pattern</th><th scope="col">matches</th></tr></thead><tbody><tr><td><code>github.com</code></td><td><code>github.com</code> and all subdomains, e.g. <code>gist.github.com</code></td></tr><tr><td><code>*.atlassian.net</code></td><td>any subdomain of <code>atlassian.net</code></td></tr><tr><td><code>intranet.example.com/wiki</code></td><td>only paths starting with <code>/wiki</code></td></tr></tbody></table></div>
+<p>The first matching rule wins; the order can be changed in the settings. To choose anyway, hold <code>⇧</code> while clicking the link. More in <a href="docs/rules.html">Rules</a>.</p>
+<h2 id="private">Private window<a class="anchor" href="#private" aria-label="Link to this section">#</a></h2>
+<p>With <code>⌥</code>, LinkWeiche opens the link in a private window. This works with Edge (InPrivate), Chrome, Brave, Vivaldi and Chromium (incognito), Firefox, Zen, Waterfox, Tor Browser and Mullvad Browser, and Opera. Safari has no launch parameter for this; it opens a normal window.</p>
+<h2 id="cleaning">Clean links<a class="anchor" href="#cleaning" aria-label="Link to this section">#</a></h2>
+<p>Before opening, LinkWeiche can do two things (each can be turned off):</p>
+<ul><li><strong>Unwrap redirects</strong> – Outlook SafeLinks, Teams, Google search results, Facebook, Instagram, LinkedIn, Reddit, YouTube and Slack wrap links in their own addresses. LinkWeiche opens the target directly.</li><li><strong>Remove tracking parameters</strong> – <code>utm_*</code>, <code>fbclid</code>, <code>gclid</code>, <code>msclkid</code>, <code>mc_cid</code> and more are dropped from the address.</li></ul>
+<p>The full list is in <a href="docs/link-cleaning.html">Link cleaning</a>.</p>
+<h2 id="settings">Menu bar and settings<a class="anchor" href="#settings" aria-label="Link to this section">#</a></h2>
+<p>LinkWeiche has no Dock icon. The menu bar icon (a switch) offers:</p>
+<ul><li><strong>Link aus Zwischenablage öffnen …</strong> – open a link from the clipboard (<code>⌘V</code> in the menu)</li><li><strong>Als Standardbrowser festlegen</strong> – set as default browser; macOS asks once with a system dialog</li><li><strong>Einstellungen …</strong> (settings) with three tabs:<ul><li><em>Allgemein</em> (general): default browser, link cleaning, launch at login, shortcuts</li><li><em>Browser</em>: order by drag and drop, hide and show entries, rescan</li><li><em>Regeln</em> (rules): edit pattern and target browser, add, delete</li></ul></li></ul>
+<p>Besides web links, LinkWeiche also opens local HTML files if it is set as their default app.</p>
+<h2 id="privacy">Privacy<a class="anchor" href="#privacy" aria-label="Link to this section">#</a></h2>
+<p>LinkWeiche makes no network connections of its own, has no account, no telemetry and no online updates. Settings and rules live in the macOS user defaults. The browsers' profile data is only read, never changed.</p></article></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 25v-8M16 17l-5.5-6.5M16 17l5.5-6.5M10 14.5V10h4.5M17.5 10H22v4.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><p><strong>LinkWeiche</strong> (Browser-Auswahl für macOS) – Every link in the right browser – and the right profile. A small, open-source browser picker for macOS. </p></div>
+    <p>Documentation under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>, code under the MIT license. No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a href="../en/contribute.html#license">License</a> · <a href="../en/contribute.html#security">Report a vulnerability</a> · <a href="https://github.com/mupf-dev/linkweiche" rel="noopener">Source code</a> · <a href="../en/search.html">Search</a> · <a href="../en/legal-notice.html">Legal notice</a> · <a href="../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

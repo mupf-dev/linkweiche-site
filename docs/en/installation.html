@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation · LinkWeiche</title>
+<meta name="description" content="Download and install LinkWeiche, set it as the default browser – or build it from source.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LinkWeiche">
+<meta property="og:title" content="Installation · LinkWeiche">
+<meta property="og:description" content="Download and install LinkWeiche, set it as the default browser – or build it from source.">
+<meta property="og:image" content="https://mupf-dev.github.io/linkweiche-site/assets/img/vorschau.png">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../en/installation.html">
+<link rel="alternate" hreflang="de" href="../installation.html">
+<link rel="alternate" hreflang="en" href="../en/installation.html">
+<link rel="alternate" hreflang="x-default" href="../installation.html">
+<link rel="stylesheet" href="../assets/style.css?v=8774c35945">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-page">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../en/index.html" aria-label="LinkWeiche (Browser-Auswahl für macOS) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 25v-8M16 17l-5.5-6.5M16 17l5.5-6.5M10 14.5V10h4.5M17.5 10H22v4.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><span class="brand-text"><span class="brand-name">LinkWeiche</span><span class="brand-sub">Browser-Auswahl für macOS</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../en/index.html">Home</a></li><li><a href="../en/features.html">Features</a></li><li><a href="../en/installation.html" aria-current="page">Installation</a></li><li><a href="../en/docs/index.html">Docs</a></li><li><a href="../en/contribute.html">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../installation.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><p class="eyebrow">Browser-Auswahl für macOS</p><h1>Installation</h1><p class="lead">Download and install LinkWeiche, set it as the default browser – or build it from source.</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#requirements">Requirements</a></li><li><a href="#install">Download and install</a></li><li><a href="#gatekeeper">If macOS blocks the launch</a></li><li><a href="#build">Build it yourself</a></li><li><a href="#update">Update</a></li><li><a href="#uninstall">Uninstall</a></li></ol></nav><div class="content"><article class="doc"><h2 id="requirements">Requirements<a class="anchor" href="#requirements" aria-label="Link to this section">#</a></h2>
+<ul><li>macOS 13 (Ventura) or later, Apple silicon or Intel</li><li>at least one other browser – otherwise there is nothing to choose from</li></ul>
+<h2 id="install">Download and install<a class="anchor" href="#install" aria-label="Link to this section">#</a></h2>
+<ol><li><a href="https://github.com/mupf-dev/linkweiche/releases/latest/download/LinkWeiche.zip" rel="noopener">Download LinkWeiche.zip</a> (all versions: <a href="https://github.com/mupf-dev/linkweiche/releases" rel="noopener">releases on GitHub</a>).</li><li>Double-click the ZIP file to unpack it and drag <code>LinkWeiche.app</code> into <strong>Applications</strong>.</li><li>Launch LinkWeiche. Its icon appears in the menu bar.</li><li>In the menu bar icon, choose <strong>“Als Standardbrowser festlegen”</strong> (set as default browser) and confirm the system dialog.</li><li>Optional: turn on “Bei Anmeldung starten” (launch at login) under <em>Einstellungen → Allgemein</em>.</li></ol>
+<h2 id="gatekeeper">If macOS blocks the launch<a class="anchor" href="#gatekeeper" aria-label="Link to this section">#</a></h2>
+<p>LinkWeiche is only ad-hoc signed and not notarized by Apple. On first launch, macOS therefore reports that the app could not be verified. To open it anyway:</p>
+<ul><li><strong>macOS 15 and later:</strong> try to launch once, then open <em>System Settings → Privacy &amp; Security</em> and click <strong>Open Anyway</strong> next to “LinkWeiche was blocked”.</li><li><strong>macOS 13 and 14:</strong> in Finder, <code>ctrl</code>-click <code>LinkWeiche.app</code>, choose <strong>Open</strong> and confirm.</li><li><strong>Terminal:</strong> remove the quarantine flag:</li></ul>
+<pre><span class="code-lang">sh</span><code class="lang-sh">xattr -dr com.apple.quarantine /Applications/LinkWeiche.app</code></pre>
+<p>If you would rather not trust the downloaded file, simply build LinkWeiche yourself.</p>
+<h2 id="build">Build it yourself<a class="anchor" href="#build" aria-label="Link to this section">#</a></h2>
+<p>All you need are the Xcode Command Line Tools – not Xcode itself.</p>
+<pre><span class="code-lang">sh</span><code class="lang-sh">xcode-select --install
+git clone https://github.com/mupf-dev/linkweiche.git
+cd linkweiche
+./build.sh --install   # builds, copies to /Applications and launches</code></pre>
+<p>Without <code>--install</code>, the result is in <code>build/LinkWeiche.app</code>. The script builds a universal app (Apple silicon and Intel), creates the icon and signs ad hoc.</p>
+<h2 id="update">Update<a class="anchor" href="#update" aria-label="Link to this section">#</a></h2>
+<p>Quit LinkWeiche from the menu bar icon, replace <code>LinkWeiche.app</code> in <strong>Applications</strong> with the new one and launch it. Rules and settings are kept.</p>
+<h2 id="uninstall">Uninstall<a class="anchor" href="#uninstall" aria-label="Link to this section">#</a></h2>
+<ol><li>Choose another browser as default (in that browser, or under <em>System Settings → Desktop &amp; Dock → Default web browser</em>).</li><li>Quit LinkWeiche and move <code>LinkWeiche.app</code> to the Trash.</li><li>Optionally delete the settings:</li></ol>
+<pre><span class="code-lang">sh</span><code class="lang-sh">defaults delete local.linkweiche</code></pre></article></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 25v-8M16 17l-5.5-6.5M16 17l5.5-6.5M10 14.5V10h4.5M17.5 10H22v4.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><p><strong>LinkWeiche</strong> (Browser-Auswahl für macOS) – Every link in the right browser – and the right profile. A small, open-source browser picker for macOS. </p></div>
+    <p>Documentation under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>, code under the MIT license. No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a href="../en/contribute.html#license">License</a> · <a href="../en/contribute.html#security">Report a vulnerability</a> · <a href="https://github.com/mupf-dev/linkweiche" rel="noopener">Source code</a> · <a href="../en/search.html">Search</a> · <a href="../en/legal-notice.html">Legal notice</a> · <a href="../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

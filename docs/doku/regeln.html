@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regeln · LinkWeiche</title>
+<meta name="description" content="Wie Regeln aufgebaut sind, in welcher Reihenfolge sie greifen und wie man sie anlegt, ordnet und umgeht.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LinkWeiche">
+<meta property="og:title" content="Regeln · LinkWeiche">
+<meta property="og:description" content="Wie Regeln aufgebaut sind, in welcher Reihenfolge sie greifen und wie man sie anlegt, ordnet und umgeht.">
+<meta property="og:image" content="https://mupf-dev.github.io/linkweiche-site/assets/img/vorschau.png">
+<meta property="og:locale" content="de_DE">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../doku/regeln.html">
+<link rel="alternate" hreflang="de" href="../doku/regeln.html">
+<link rel="alternate" hreflang="en" href="../en/docs/rules.html">
+<link rel="alternate" hreflang="x-default" href="../doku/regeln.html">
+<link rel="stylesheet" href="../assets/style.css?v=8774c35945">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-doc">
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../index.html" aria-label="LinkWeiche (Browser-Auswahl für macOS) – Startseite">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 25v-8M16 17l-5.5-6.5M16 17l5.5-6.5M10 14.5V10h4.5M17.5 10H22v4.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><span class="brand-text"><span class="brand-name">LinkWeiche</span><span class="brand-sub">Browser-Auswahl für macOS</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menü</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Hauptnavigation"><ul><li><a href="../index.html">Start</a></li><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../installation.html">Installation</a></li><li><a href="../doku/index.html" aria-current="page">Doku</a></li><li><a href="../mitmachen.html">Mitmachen</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../suche.html" method="get">
+        <label for="q" class="sr-only">Suche</label>
+        <input id="q" name="q" type="search" placeholder="Suchen …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../en/docs/rules.html" hreflang="en" lang="en" aria-label="English version of this page"><span aria-hidden="true">EN</span><span class="lang-long" aria-hidden="true">English</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Brotkrumen"><ol><li><a href="../index.html">Start</a></li><li><a href="index.html">Dokumentation</a></li><li><span aria-current="page">Regeln</span></li></ol></nav><p class="eyebrow">Bedienung</p><h1>Regeln</h1><p class="lead">Wie Regeln aufgebaut sind, in welcher Reihenfolge sie greifen und wie man sie anlegt, ordnet und umgeht.</p><p class="meta">Aufbereitet aus: Quellcode (Regel-Abgleich)</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Inhalt dieser Seite"><p class="toc-title">Auf dieser Seite</p><ol><li><a href="#regeln-anlegen">Regeln anlegen</a></li><li><a href="#muster">Muster</a></li><li><a href="#reihenfolge">Reihenfolge</a></li><li><a href="#regel-umgehen">Regel umgehen</a></li><li><a href="#was-passiert-wenn-das-ziel-fehlt">Was passiert, wenn das Ziel fehlt?</a></li><li><a href="#reihenfolge-der-verarbeitung">Reihenfolge der Verarbeitung</a></li></ol></nav><div class="content"><article class="doc"><p>Eine Regel besteht aus einem <strong>Muster</strong> und einem <strong>Ziel</strong> – einem Browser oder einem Browser-Profil. Passt ein eingehender Link auf das Muster, öffnet LinkWeiche ihn sofort im Ziel, ohne die Auswahl zu zeigen.</p>
+<h2 id="regeln-anlegen">Regeln anlegen<a class="anchor" href="#regeln-anlegen" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p>Es gibt zwei Wege:</p>
+<ol><li><strong>Aus der Auswahl:</strong> Das Häkchen „<em>domain</em> immer mit diesem Browser öffnen“ setzen und dann den Browser wählen. LinkWeiche legt eine Regel für die Domain ohne <code>www.</code> an. Die neue Regel kommt ans Ende der Liste. Das Häkchen erscheint nur, wenn genau ein Web-Link ankommt.</li><li><strong>In den Einstellungen:</strong> <em>Einstellungen → Regeln → Regel hinzufügen</em>, Muster eintragen und das Ziel aus der Liste wählen. Dort lassen sich Regeln auch ändern und mit dem roten Minus löschen.</li></ol>
+<h2 id="muster">Muster<a class="anchor" href="#muster" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p>Groß- und Kleinschreibung spielt keine Rolle. Ein vorangestelltes <code>https://</code> oder <code>http://</code> wird ignoriert.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Art</th><th scope="col">Beispiel</th><th scope="col">passt auf</th><th scope="col">passt nicht auf</th></tr></thead><tbody><tr><td>Domain</td><td><code>example.com</code></td><td><code>example.com</code>, <code>www.example.com</code>, <code>docs.example.com</code></td><td><code>notexample.com</code></td></tr><tr><td>Platzhalter</td><td><code>*.example.com</code></td><td><code>a.example.com</code>, <code>a.b.example.com</code></td><td><code>example.com</code></td></tr><tr><td>Platzhalter in der Mitte</td><td><code>jira*.example.com</code></td><td><code>jira.example.com</code>, <code>jira-test.example.com</code></td><td><code>wiki.example.com</code></td></tr><tr><td>Domain mit Pfad</td><td><code>example.com/wiki</code></td><td><code>example.com/wiki</code>, <code>example.com/wiki/Start</code></td><td><code>example.com/blog</code>, <code>docs.example.com/wiki</code></td></tr><tr><td>Pfad mit Platzhalter</td><td><code>*.example.com/*/admin</code></td><td><code>a.example.com/team/admin</code></td><td><code>a.example.com/admin</code></td></tr></tbody></table></div>
+<p>Im Detail:</p>
+<ul><li><strong>Ohne <code>/</code> und ohne <code>*</code></strong> wird nur der Hostname verglichen: genau gleich oder eine Subdomain davon.</li><li><strong>Mit <code>*</code></strong> steht der Stern für beliebig viele Zeichen (auch Punkte). <code>?</code> steht für genau ein Zeichen.</li><li><strong>Mit <code>/</code></strong> wird Hostname plus Pfad verglichen. Ohne Stern ist das ein Präfix-Vergleich, mit Stern muss das ganze Muster passen – für „alles darunter“ also mit <code>*</code> enden: <code>example.com/wiki*</code>.</li><li>Query-Parameter und Anker (<code>?…</code>, <code>#…</code>) werden nicht berücksichtigt.</li></ul>
+<h2 id="reihenfolge">Reihenfolge<a class="anchor" href="#reihenfolge" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p>Die Regeln werden von oben nach unten geprüft, <strong>die erste passende gewinnt</strong>. Spezielle Regeln gehören deshalb über allgemeine:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Position</th><th scope="col">Muster</th><th scope="col">Ziel</th></tr></thead><tbody><tr><td>1</td><td><code>example.com/kunde-nord</code></td><td>Edge – Kunde Nord</td></tr><tr><td>2</td><td><code>example.com</code></td><td>Edge – Arbeit</td></tr><tr><td>3</td><td><code>*.example.org</code></td><td>Safari</td></tr></tbody></table></div>
+<p>In den Einstellungen lassen sich die Regeln per Drag &amp; Drop umsortieren.</p>
+<h2 id="regel-umgehen">Regel umgehen<a class="anchor" href="#regel-umgehen" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p>Mit gedrückter <strong><code>⇧</code>-Taste</strong> beim Klick auf einen Link erscheint die Auswahl auch dann, wenn eine Regel passt. Auch „Link aus Zwischenablage öffnen …“ im Menüleisten-Symbol zeigt immer die Auswahl.</p>
+<h2 id="was-passiert-wenn-das-ziel-fehlt">Was passiert, wenn das Ziel fehlt?<a class="anchor" href="#was-passiert-wenn-das-ziel-fehlt" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p>Ist der Browser einer Regel nicht mehr installiert, zeigt die Regelliste „(nicht installiert)“. Passende Links landen dann wieder in der Auswahl. Regeln, die noch vor der Profil-Unterstützung angelegt wurden (nur Browser, kein Profil), öffnen automatisch das erste Profil des Browsers.</p>
+<h2 id="reihenfolge-der-verarbeitung">Reihenfolge der Verarbeitung<a class="anchor" href="#reihenfolge-der-verarbeitung" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<ol><li>Link bereinigen (siehe <a href="link-bereinigung.html">Link-Bereinigung</a>) – Regeln sehen also das eigentliche Ziel, nicht die Outlook-SafeLinks-Adresse.</li><li>Regeln prüfen, sofern <code>⇧</code> nicht gedrückt ist.</li><li>Ist nur ein Browser sichtbar, diesen ohne Auswahl öffnen.</li><li>Sonst die Auswahl zeigen.</li></ol></article><nav class="pager" aria-label="Weitere Seiten"><span></span><a rel="next" href="profile.html">Browser-Profile <span aria-hidden="true">→</span></a></nav></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 25v-8M16 17l-5.5-6.5M16 17l5.5-6.5M10 14.5V10h4.5M17.5 10H22v4.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><p><strong>LinkWeiche</strong> (Browser-Auswahl für macOS) – Jeder Link im richtigen Browser – und im richtigen Profil. Eine kleine, quelloffene Browser-Auswahl für macOS. </p></div>
+    <p>Dokumentation unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license noopener">CC BY 4.0</a>, Code unter MIT-Lizenz. Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+    <nav aria-label="Rechtliches und Service"><p><a href="../mitmachen.html#lizenz">Lizenz</a> · <a href="../mitmachen.html#sicherheit">Sicherheitslücke melden</a> · <a href="https://github.com/mupf-dev/linkweiche" rel="noopener">Quellcode</a> · <a href="../suche.html">Suche</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

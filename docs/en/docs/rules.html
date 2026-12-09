@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules · LinkWeiche</title>
+<meta name="description" content="How rules are built, in which order they apply, and how to create, order and bypass them.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LinkWeiche">
+<meta property="og:title" content="Rules · LinkWeiche">
+<meta property="og:description" content="How rules are built, in which order they apply, and how to create, order and bypass them.">
+<meta property="og:image" content="https://mupf-dev.github.io/linkweiche-site/assets/img/vorschau.png">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../../en/docs/rules.html">
+<link rel="alternate" hreflang="de" href="../../doku/regeln.html">
+<link rel="alternate" hreflang="en" href="../../en/docs/rules.html">
+<link rel="alternate" hreflang="x-default" href="../../doku/regeln.html">
+<link rel="stylesheet" href="../../assets/style.css?v=8774c35945">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-doc">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../../en/index.html" aria-label="LinkWeiche (Browser-Auswahl für macOS) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 25v-8M16 17l-5.5-6.5M16 17l5.5-6.5M10 14.5V10h4.5M17.5 10H22v4.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><span class="brand-text"><span class="brand-name">LinkWeiche</span><span class="brand-sub">Browser-Auswahl für macOS</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../../en/index.html">Home</a></li><li><a href="../../en/features.html">Features</a></li><li><a href="../../en/installation.html">Installation</a></li><li><a href="../../en/docs/index.html" aria-current="page">Docs</a></li><li><a href="../../en/contribute.html">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../../doku/regeln.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Docs</a></li><li><span aria-current="page">Rules</span></li></ol></nav><p class="eyebrow">Usage</p><h1>Rules</h1><p class="lead">How rules are built, in which order they apply, and how to create, order and bypass them.</p><p class="meta">Adapted from: Source code (rule matching)</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#creating-rules">Creating rules</a></li><li><a href="#patterns">Patterns</a></li><li><a href="#order">Order</a></li><li><a href="#bypassing-a-rule">Bypassing a rule</a></li><li><a href="#what-if-the-target-is-missing">What if the target is missing?</a></li><li><a href="#processing-order">Processing order</a></li></ol></nav><div class="content"><article class="doc"><p>A rule consists of a <strong>pattern</strong> and a <strong>target</strong> – a browser or a browser profile. If an incoming link matches the pattern, LinkWeiche opens it in the target right away without showing the picker.</p>
+<h2 id="creating-rules">Creating rules<a class="anchor" href="#creating-rules" aria-label="Link to this section">#</a></h2>
+<p>There are two ways:</p>
+<ol><li><strong>From the picker:</strong> tick “<em>domain</em> immer mit diesem Browser öffnen” (always open with this browser), then pick the browser. LinkWeiche creates a rule for the domain without <code>www.</code>. The new rule goes to the end of the list. The checkbox only appears when exactly one web link arrives.</li><li><strong>In the settings:</strong> <em>Einstellungen → Regeln → Regel hinzufügen</em> (settings → rules → add rule), enter the pattern and pick the target from the list. Rules can also be changed there and deleted with the red minus.</li></ol>
+<h2 id="patterns">Patterns<a class="anchor" href="#patterns" aria-label="Link to this section">#</a></h2>
+<p>Case does not matter. A leading <code>https://</code> or <code>http://</code> is ignored.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Kind</th><th scope="col">Example</th><th scope="col">matches</th><th scope="col">does not match</th></tr></thead><tbody><tr><td>Domain</td><td><code>example.com</code></td><td><code>example.com</code>, <code>www.example.com</code>, <code>docs.example.com</code></td><td><code>notexample.com</code></td></tr><tr><td>Wildcard</td><td><code>*.example.com</code></td><td><code>a.example.com</code>, <code>a.b.example.com</code></td><td><code>example.com</code></td></tr><tr><td>Wildcard in the middle</td><td><code>jira*.example.com</code></td><td><code>jira.example.com</code>, <code>jira-test.example.com</code></td><td><code>wiki.example.com</code></td></tr><tr><td>Domain with path</td><td><code>example.com/wiki</code></td><td><code>example.com/wiki</code>, <code>example.com/wiki/Start</code></td><td><code>example.com/blog</code>, <code>docs.example.com/wiki</code></td></tr><tr><td>Path with wildcard</td><td><code>*.example.com/*/admin</code></td><td><code>a.example.com/team/admin</code></td><td><code>a.example.com/admin</code></td></tr></tbody></table></div>
+<p>In detail:</p>
+<ul><li><strong>Without <code>/</code> and without <code>*</code></strong>, only the host name is compared: equal, or a subdomain of it.</li><li><strong>With <code>*</code></strong>, the star stands for any number of characters (dots included). <code>?</code> stands for exactly one character.</li><li><strong>With <code>/</code></strong>, host name plus path are compared. Without a star this is a prefix match; with a star the whole pattern must match – so for “everything below” end with <code>*</code>: <code>example.com/wiki*</code>.</li><li>Query parameters and fragments (<code>?…</code>, <code>#…</code>) are not considered.</li></ul>
+<h2 id="order">Order<a class="anchor" href="#order" aria-label="Link to this section">#</a></h2>
+<p>Rules are checked from top to bottom; <strong>the first match wins</strong>. Put specific rules above general ones:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Position</th><th scope="col">Pattern</th><th scope="col">Target</th></tr></thead><tbody><tr><td>1</td><td><code>example.com/client-north</code></td><td>Edge – Client North</td></tr><tr><td>2</td><td><code>example.com</code></td><td>Edge – Work</td></tr><tr><td>3</td><td><code>*.example.org</code></td><td>Safari</td></tr></tbody></table></div>
+<p>In the settings, rules can be reordered by drag and drop.</p>
+<h2 id="bypassing-a-rule">Bypassing a rule<a class="anchor" href="#bypassing-a-rule" aria-label="Link to this section">#</a></h2>
+<p>Hold <strong><code>⇧</code></strong> while clicking a link to get the picker even if a rule matches. “Link aus Zwischenablage öffnen …” (open link from clipboard) in the menu bar icon also always shows the picker.</p>
+<h2 id="what-if-the-target-is-missing">What if the target is missing?<a class="anchor" href="#what-if-the-target-is-missing" aria-label="Link to this section">#</a></h2>
+<p>If a rule's browser is no longer installed, the rule list shows “(nicht installiert)” (not installed). Matching links then go to the picker again. Rules created before profile support (browser only, no profile) automatically open the browser's first profile.</p>
+<h2 id="processing-order">Processing order<a class="anchor" href="#processing-order" aria-label="Link to this section">#</a></h2>
+<ol><li>Clean the link (see <a href="link-cleaning.html">Link cleaning</a>) – so rules see the actual target, not the Outlook SafeLinks address.</li><li>Check rules unless <code>⇧</code> is held.</li><li>If only one browser is visible, open it without the picker.</li><li>Otherwise show the picker.</li></ol></article><nav class="pager" aria-label="More pages"><span></span><a rel="next" href="profiles.html">Browser profiles <span aria-hidden="true">→</span></a></nav></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 25v-8M16 17l-5.5-6.5M16 17l5.5-6.5M10 14.5V10h4.5M17.5 10H22v4.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><p><strong>LinkWeiche</strong> (Browser-Auswahl für macOS) – Every link in the right browser – and the right profile. A small, open-source browser picker for macOS. </p></div>
+    <p>Documentation under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>, code under the MIT license. No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a href="../../en/contribute.html#license">License</a> · <a href="../../en/contribute.html#security">Report a vulnerability</a> · <a href="https://github.com/mupf-dev/linkweiche" rel="noopener">Source code</a> · <a href="../../en/search.html">Search</a> · <a href="../../en/legal-notice.html">Legal notice</a> · <a href="../../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

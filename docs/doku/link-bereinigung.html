@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link-Bereinigung · LinkWeiche</title>
+<meta name="description" content="Welche Weiterleitungen LinkWeiche auflöst und welche Tracking-Parameter entfernt werden.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LinkWeiche">
+<meta property="og:title" content="Link-Bereinigung · LinkWeiche">
+<meta property="og:description" content="Welche Weiterleitungen LinkWeiche auflöst und welche Tracking-Parameter entfernt werden.">
+<meta property="og:image" content="https://mupf-dev.github.io/linkweiche-site/assets/img/vorschau.png">
+<meta property="og:locale" content="de_DE">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../doku/link-bereinigung.html">
+<link rel="alternate" hreflang="de" href="../doku/link-bereinigung.html">
+<link rel="alternate" hreflang="en" href="../en/docs/link-cleaning.html">
+<link rel="alternate" hreflang="x-default" href="../doku/link-bereinigung.html">
+<link rel="stylesheet" href="../assets/style.css?v=8774c35945">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-doc">
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../index.html" aria-label="LinkWeiche (Browser-Auswahl für macOS) – Startseite">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 25v-8M16 17l-5.5-6.5M16 17l5.5-6.5M10 14.5V10h4.5M17.5 10H22v4.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><span class="brand-text"><span class="brand-name">LinkWeiche</span><span class="brand-sub">Browser-Auswahl für macOS</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menü</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Hauptnavigation"><ul><li><a href="../index.html">Start</a></li><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../installation.html">Installation</a></li><li><a href="../doku/index.html" aria-current="page">Doku</a></li><li><a href="../mitmachen.html">Mitmachen</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../suche.html" method="get">
+        <label for="q" class="sr-only">Suche</label>
+        <input id="q" name="q" type="search" placeholder="Suchen …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../en/docs/link-cleaning.html" hreflang="en" lang="en" aria-label="English version of this page"><span aria-hidden="true">EN</span><span class="lang-long" aria-hidden="true">English</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Brotkrumen"><ol><li><a href="../index.html">Start</a></li><li><a href="index.html">Dokumentation</a></li><li><span aria-current="page">Link-Bereinigung</span></li></ol></nav><p class="eyebrow">Technik</p><h1>Link-Bereinigung</h1><p class="lead">Welche Weiterleitungen LinkWeiche auflöst und welche Tracking-Parameter entfernt werden.</p><p class="meta">Aufbereitet aus: Quellcode (Link-Bereinigung)</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Inhalt dieser Seite"><p class="toc-title">Auf dieser Seite</p><ol><li><a href="#weiterleitungen-aufloesen">Weiterleitungen auflösen</a></li><li><a href="#tracking-parameter-entfernen">Tracking-Parameter entfernen</a></li><li><a href="#beispiel">Beispiel</a></li></ol></nav><div class="content"><article class="doc"><p>Bevor LinkWeiche Regeln prüft oder die Auswahl zeigt, wird der Link in zwei Schritten bereinigt. Beide sind unter <em>Einstellungen → Allgemein → Links bereinigen</em> einzeln abschaltbar und ab Werk eingeschaltet.</p>
+<h2 id="weiterleitungen-aufloesen">Weiterleitungen auflösen<a class="anchor" href="#weiterleitungen-aufloesen" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p>Viele Dienste verpacken Links in eine eigene Adresse, um Klicks zu zählen oder zu prüfen. LinkWeiche nimmt das eigentliche Ziel aus dem passenden Parameter, wenn es eine <code>http</code>- oder <code>https</code>-Adresse ist:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Dienst</th><th scope="col">Erkannt an</th><th scope="col">Parameter</th></tr></thead><tbody><tr><td>Outlook / Microsoft Defender SafeLinks</td><td><code>*.safelinks.protection.outlook.com</code></td><td><code>url</code></td></tr><tr><td>Microsoft Teams</td><td><code>statics.teams.cdn.office.net</code></td><td><code>url</code></td></tr><tr><td>Google-Suche</td><td><code>google.com/url</code></td><td><code>q</code> oder <code>url</code></td></tr><tr><td>Facebook, Instagram</td><td><code>l.facebook.com</code>, <code>lm.facebook.com</code>, <code>l.instagram.com</code></td><td><code>u</code></td></tr><tr><td>LinkedIn</td><td><code>linkedin.com/safety/go</code></td><td><code>url</code></td></tr><tr><td>Reddit</td><td><code>out.reddit.com</code></td><td><code>url</code></td></tr><tr><td>YouTube</td><td><code>youtube.com/redirect</code></td><td><code>q</code></td></tr><tr><td>Slack</td><td><code>slack-redir.net</code></td><td><code>url</code></td></tr></tbody></table></div>
+<p>Verschachtelte Weiterleitungen werden bis zu fünfmal hintereinander aufgelöst.</p>
+<blockquote><p><strong>Hinweis zu SafeLinks:</strong> Die Prüfung durch Microsoft Defender beim Klick entfällt damit. Wer in einer Organisation darauf angewiesen ist, schaltet „Weiterleitungen auflösen“ ab.</p></blockquote>
+<h2 id="tracking-parameter-entfernen">Tracking-Parameter entfernen<a class="anchor" href="#tracking-parameter-entfernen" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p>Gestrichen werden alle Parameter, die mit <code>utm_</code> beginnen, sowie:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Herkunft</th><th scope="col">Parameter</th></tr></thead><tbody><tr><td>Werbenetzwerke</td><td><code>gclid</code>, <code>dclid</code>, <code>gbraid</code>, <code>wbraid</code>, <code>msclkid</code>, <code>yclid</code>, <code>twclid</code>, <code>ttclid</code></td></tr><tr><td>Soziale Netzwerke</td><td><code>fbclid</code>, <code>igshid</code>, <code>ref_src</code></td></tr><tr><td>Newsletter und Marketing</td><td><code>mc_cid</code>, <code>mc_eid</code>, <code>_hsenc</code>, <code>_hsmi</code>, <code>mkt_tok</code>, <code>oly_anon_id</code>, <code>oly_enc_id</code>, <code>vero_id</code>, <code>vero_conv</code></td></tr></tbody></table></div>
+<p>Alle übrigen Parameter bleiben in ihrer Reihenfolge erhalten. Bleibt kein Parameter übrig, verschwindet auch das <code>?</code>.</p>
+<h2 id="beispiel">Beispiel<a class="anchor" href="#beispiel" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<pre><span class="code-lang">text</span><code class="lang-text">eingehend:  https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.com%2Fartikel%3Futm_source%3Dmail%26id%3D7
+aufgelöst:  https://example.com/artikel?utm_source=mail&amp;id=7
+bereinigt:  https://example.com/artikel?id=7</code></pre>
+<p>Die Auswahl zeigt bereits die bereinigte Adresse; <code>⌘C</code> kopiert ebenfalls die bereinigte Fassung.</p></article><nav class="pager" aria-label="Weitere Seiten"><span></span></nav></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 25v-8M16 17l-5.5-6.5M16 17l5.5-6.5M10 14.5V10h4.5M17.5 10H22v4.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><p><strong>LinkWeiche</strong> (Browser-Auswahl für macOS) – Jeder Link im richtigen Browser – und im richtigen Profil. Eine kleine, quelloffene Browser-Auswahl für macOS. </p></div>
+    <p>Dokumentation unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license noopener">CC BY 4.0</a>, Code unter MIT-Lizenz. Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+    <nav aria-label="Rechtliches und Service"><p><a href="../mitmachen.html#lizenz">Lizenz</a> · <a href="../mitmachen.html#sicherheit">Sicherheitslücke melden</a> · <a href="https://github.com/mupf-dev/linkweiche" rel="noopener">Quellcode</a> · <a href="../suche.html">Suche</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

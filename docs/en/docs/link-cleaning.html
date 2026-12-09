@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link cleaning · LinkWeiche</title>
+<meta name="description" content="Which redirects LinkWeiche unwraps and which tracking parameters it removes.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LinkWeiche">
+<meta property="og:title" content="Link cleaning · LinkWeiche">
+<meta property="og:description" content="Which redirects LinkWeiche unwraps and which tracking parameters it removes.">
+<meta property="og:image" content="https://mupf-dev.github.io/linkweiche-site/assets/img/vorschau.png">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../../en/docs/link-cleaning.html">
+<link rel="alternate" hreflang="de" href="../../doku/link-bereinigung.html">
+<link rel="alternate" hreflang="en" href="../../en/docs/link-cleaning.html">
+<link rel="alternate" hreflang="x-default" href="../../doku/link-bereinigung.html">
+<link rel="stylesheet" href="../../assets/style.css?v=8774c35945">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-doc">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../../en/index.html" aria-label="LinkWeiche (Browser-Auswahl für macOS) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 25v-8M16 17l-5.5-6.5M16 17l5.5-6.5M10 14.5V10h4.5M17.5 10H22v4.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><span class="brand-text"><span class="brand-name">LinkWeiche</span><span class="brand-sub">Browser-Auswahl für macOS</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../../en/index.html">Home</a></li><li><a href="../../en/features.html">Features</a></li><li><a href="../../en/installation.html">Installation</a></li><li><a href="../../en/docs/index.html" aria-current="page">Docs</a></li><li><a href="../../en/contribute.html">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../../doku/link-bereinigung.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Docs</a></li><li><span aria-current="page">Link cleaning</span></li></ol></nav><p class="eyebrow">Internals</p><h1>Link cleaning</h1><p class="lead">Which redirects LinkWeiche unwraps and which tracking parameters it removes.</p><p class="meta">Adapted from: Source code (link cleaning)</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#unwrapping-redirects">Unwrapping redirects</a></li><li><a href="#removing-tracking-parameters">Removing tracking parameters</a></li><li><a href="#example">Example</a></li></ol></nav><div class="content"><article class="doc"><p>Before LinkWeiche checks rules or shows the picker, it cleans the link in two steps. Both can be turned off separately under <em>Einstellungen → Allgemein → Links bereinigen</em> (settings → general → clean links) and are on by default.</p>
+<h2 id="unwrapping-redirects">Unwrapping redirects<a class="anchor" href="#unwrapping-redirects" aria-label="Link to this section">#</a></h2>
+<p>Many services wrap links in an address of their own to count or check clicks. LinkWeiche takes the actual target from the matching parameter if it is an <code>http</code> or <code>https</code> address:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Service</th><th scope="col">Recognised by</th><th scope="col">Parameter</th></tr></thead><tbody><tr><td>Outlook / Microsoft Defender SafeLinks</td><td><code>*.safelinks.protection.outlook.com</code></td><td><code>url</code></td></tr><tr><td>Microsoft Teams</td><td><code>statics.teams.cdn.office.net</code></td><td><code>url</code></td></tr><tr><td>Google search</td><td><code>google.com/url</code></td><td><code>q</code> or <code>url</code></td></tr><tr><td>Facebook, Instagram</td><td><code>l.facebook.com</code>, <code>lm.facebook.com</code>, <code>l.instagram.com</code></td><td><code>u</code></td></tr><tr><td>LinkedIn</td><td><code>linkedin.com/safety/go</code></td><td><code>url</code></td></tr><tr><td>Reddit</td><td><code>out.reddit.com</code></td><td><code>url</code></td></tr><tr><td>YouTube</td><td><code>youtube.com/redirect</code></td><td><code>q</code></td></tr><tr><td>Slack</td><td><code>slack-redir.net</code></td><td><code>url</code></td></tr></tbody></table></div>
+<p>Nested redirects are unwrapped up to five times in a row.</p>
+<blockquote><p><strong>Note on SafeLinks:</strong> this skips the check Microsoft Defender performs on click. If your organisation relies on it, turn off “Weiterleitungen auflösen” (unwrap redirects).</p></blockquote>
+<h2 id="removing-tracking-parameters">Removing tracking parameters<a class="anchor" href="#removing-tracking-parameters" aria-label="Link to this section">#</a></h2>
+<p>All parameters starting with <code>utm_</code> are dropped, as well as:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Origin</th><th scope="col">Parameters</th></tr></thead><tbody><tr><td>Ad networks</td><td><code>gclid</code>, <code>dclid</code>, <code>gbraid</code>, <code>wbraid</code>, <code>msclkid</code>, <code>yclid</code>, <code>twclid</code>, <code>ttclid</code></td></tr><tr><td>Social networks</td><td><code>fbclid</code>, <code>igshid</code>, <code>ref_src</code></td></tr><tr><td>Newsletters and marketing</td><td><code>mc_cid</code>, <code>mc_eid</code>, <code>_hsenc</code>, <code>_hsmi</code>, <code>mkt_tok</code>, <code>oly_anon_id</code>, <code>oly_enc_id</code>, <code>vero_id</code>, <code>vero_conv</code></td></tr></tbody></table></div>
+<p>All other parameters keep their order. If no parameter is left, the <code>?</code> disappears too.</p>
+<h2 id="example">Example<a class="anchor" href="#example" aria-label="Link to this section">#</a></h2>
+<pre><span class="code-lang">text</span><code class="lang-text">incoming:   https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.com%2Farticle%3Futm_source%3Dmail%26id%3D7
+unwrapped:  https://example.com/article?utm_source=mail&amp;id=7
+cleaned:    https://example.com/article?id=7</code></pre>
+<p>The picker already shows the cleaned address; <code>⌘C</code> copies the cleaned version as well.</p></article><nav class="pager" aria-label="More pages"><span></span></nav></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 25v-8M16 17l-5.5-6.5M16 17l5.5-6.5M10 14.5V10h4.5M17.5 10H22v4.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><p><strong>LinkWeiche</strong> (Browser-Auswahl für macOS) – Every link in the right browser – and the right profile. A small, open-source browser picker for macOS. </p></div>
+    <p>Documentation under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>, code under the MIT license. No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a href="../../en/contribute.html#license">License</a> · <a href="../../en/contribute.html#security">Report a vulnerability</a> · <a href="https://github.com/mupf-dev/linkweiche" rel="noopener">Source code</a> · <a href="../../en/search.html">Search</a> · <a href="../../en/legal-notice.html">Legal notice</a> · <a href="../../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>
